@@ -1,6 +1,8 @@
-// Хранилище. Пустой API_URL = демо-режим: каталог из catalog.json, правки и брони — в этом браузере.
-// После подключения Google-таблицы (ПОДКЛЮЧЕНИЕ.md) сюда вписывается адрес Apps Script.
-window.API_URL = '';
+// Хранилище. Каталог всегда из catalog.json. Пустой API_URL = демо: правки и брони в этом браузере.
+// Иначе правки и брони — на сервере (server/app.py).
+// На localhost — демо; с localStorage.tk_local_api = 1 — локальный server/app.py
+window.API_URL = location.hostname === 'localhost' ? '' : 'https://oblako.212.192.217.177.nip.io/';
+if (location.hostname === 'localhost' && localStorage.getItem('tk_local_api')) window.API_URL = 'http://localhost:8766/';
 
 (function () {
   const LS = {
@@ -77,8 +79,8 @@ window.API_URL = '';
       if (!remote()) {
         return { catalog: await loadStatic(), overrides: LS.get('tk_ov', {}), settings: Object.assign({}, window.DEFAULT_SETTINGS, LS.get('tk_settings', {})) };
       }
-      const d = await (await fetch(window.API_URL + '?action=catalog')).json();
-      return { catalog: d.catalog, overrides: d.overrides || {}, settings: Object.assign({}, window.DEFAULT_SETTINGS, d.settings) };
+      const d = await (await fetch(window.API_URL, { cache: 'no-store' })).json();
+      return { catalog: await loadStatic(), overrides: d.overrides || {}, settings: Object.assign({}, window.DEFAULT_SETTINGS, d.settings) };
     },
 
     async placeOrder(order) {

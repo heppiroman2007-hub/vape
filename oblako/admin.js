@@ -17,7 +17,7 @@
     e.preventDefault();
     const p = e.target.pass.value;
     try { await Store.login(p); pass = p; sessionStorage.setItem('tk_pass', p); start(); }
-    catch (x) { $('#loginErr').textContent = x.message === 'bad pass' ? 'Пароль не подошёл. Проверьте раскладку и попробуйте ещё раз.' : 'Нет связи с таблицей: ' + x.message; $('#loginErr').hidden = false; }
+    catch (x) { $('#loginErr').textContent = x.message === 'bad pass' ? 'Пароль не подошёл. Проверьте раскладку и попробуйте ещё раз.' : 'Не получилось войти: ' + x.message; $('#loginErr').hidden = false; }
   });
   if (pass) Store.login(pass).then(start).catch(() => sessionStorage.removeItem('tk_pass'));
 
@@ -85,7 +85,7 @@
     $('#ptop').value = ptop;
     const info = 'Каталог поставщика от ' + (raw.updated || '—') + ': ' + raw.products.length + ' позиций.';
     $('#syncInfo').textContent = info + ' Цены на сайте = цена поставщика + ' + settings.markup + '%. Нажмите на линейку, чтобы задать свою цену или убрать вкусы.';
-    $('#syncHint').textContent = info + (Store.isDemo() ? ' В демо-режиме каталог берётся из файла; живое обновление заработает после подключения таблицы.' : ' Каталог обновляется сам каждые 6 часов, кнопка — обновить сейчас.');
+    $('#syncHint').textContent = info + (Store.isDemo() ? ' Демо-режим: правки видны только в этом браузере.' : '');
     markupHint(); renderProducts();
   }
   function rebuild() { groups = Catalog.build(raw, ov, settings); }
@@ -147,6 +147,7 @@
     try { await Store.saveSettings(pass, s); settings = s; rebuild(); renderProducts(); $('#admName').textContent = s.name; toast('Настройки сохранены'); }
     catch (x) { toast('Не сохранилось: ' + x.message); }
   });
+  $('#syncBtn').hidden = true;
   $('#syncBtn').onclick = async () => {
     const b = $('#syncBtn'); b.disabled = true; b.textContent = 'Обновляю…';
     try { const n = await Store.sync(pass); toast('Каталог обновлён: ' + n + ' позиций'); await loadCatalog(); }
