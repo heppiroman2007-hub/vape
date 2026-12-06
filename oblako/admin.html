@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light"><style>:root{color-scheme:only light}</style>
+<meta name="robots" content="noindex">
+<title>Продавец — брони и товары</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="admin.css?v=5">
+</head>
+<body class="adm">
+
+<section class="login" id="login">
+  <form class="login__box" id="loginForm">
+    <h1>Вход для продавца</h1>
+    <p>Здесь брони покупателей, цены и наличие.</p>
+    <label>Пароль<input type="password" name="pass" autocomplete="current-password" required></label>
+    <p class="form__err" id="loginErr" hidden></p>
+    <button class="btn btn--juice btn--wide">Войти</button>
+    <p class="login__demo" id="demoHint" hidden>Демо-режим: пароль 1234. Данные хранятся только в этом браузере.</p>
+    <a href="index.html">Вернуться на сайт</a>
+  </form>
+</section>
+
+<div class="app" id="app" hidden>
+  <header class="top">
+    <a class="logo" href="index.html" id="admName">Облако</a>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="orders" aria-selected="true">Брони <span id="newCount"></span></button>
+      <button role="tab" data-tab="products" aria-selected="false">Товары</button>
+      <button role="tab" data-tab="shop" aria-selected="false">Настройки</button>
+    </nav>
+  </header>
+
+  <main class="panel" id="tab-orders">
+    <div class="panel__head">
+      <h2>Брони</h2>
+      <div class="seg" id="orderFilter">
+        <button data-f="active" aria-pressed="true">Активные</button>
+        <button data-f="done" aria-pressed="false">Выданные</button>
+        <button data-f="all" aria-pressed="false">Все</button>
+      </div>
+    </div>
+    <div class="orders" id="orders"></div>
+  </main>
+
+  <main class="panel" id="tab-products" hidden>
+    <div class="panel__head">
+      <h2>Товары</h2>
+      <p class="panel__note" id="syncInfo"></p>
+    </div>
+    <div class="ptools">
+      <select id="ptop" aria-label="Раздел"></select>
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><input id="pq" type="search" placeholder="Найти линейку или вкус"></label>
+    </div>
+    <div class="ptable" id="ptable"></div>
+    <button class="btn btn--ink more" id="pmore" hidden>Показать ещё</button>
+  </main>
+
+  <main class="panel" id="tab-shop" hidden>
+    <div class="panel__head"><h2>Настройки</h2></div>
+    <form class="form shopform" id="shopForm">
+      <fieldset>
+        <legend>Цены</legend>
+        <div class="two">
+          <label>Наценка к цене поставщика, %<input name="markup" type="number" min="0" max="500" step="1" inputmode="numeric"></label>
+          <label>Округлять до, ₽<select name="round"><option value="1">1</option><option value="10">10</option><option value="50">50</option><option value="100">100</option></select></label>
+        </div>
+        <p class="hint" id="markupHint"></p>
+      </fieldset>
+      <fieldset>
+        <legend>Контакты на сайте</legend>
+        <label>Название<input name="name" required></label>
+        <label>Где забрать<input name="pickup"></label>
+        <label>Когда<input name="hours"></label>
+        <label>Телефон<input name="phone" type="tel"></label>
+        <label>Telegram (ник без @)<input name="telegram"></label>
+        <label>Текст после брони<input name="note"></label>
+        <input type="hidden" name="tagline">
+      </fieldset>
+      <button class="btn btn--juice">Сохранить</button>
+      <fieldset>
+        <legend>Каталог поставщика</legend>
+        <p class="hint" id="syncHint"></p>
+        <button class="btn btn--ghost" type="button" id="syncBtn">Обновить из МоегоСклада</button>
+      </fieldset>
+      <button class="btn btn--ghost" type="button" id="resetDemo" hidden>Сбросить демо-данные</button>
+    </form>
+  </main>
+</div>
+
+<dialog class="sheet" id="pdlg" aria-labelledby="pdlgTitle">
+  <form class="sheet__in form" id="pform">
+    <div class="sheet__head">
+      <div class="line__head"><img id="pImg" alt="" width="72" height="72"><div><p class="line__brand" id="pBrand"></p><h2 id="pdlgTitle"></h2></div></div>
+      <button class="x" type="button" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <label>Своя цена за штуку, ₽<input name="price" type="number" min="0" step="1" inputmode="numeric"></label>
+    <p class="hint" id="pAuto"></p>
+    <label class="check"><input type="checkbox" name="hide"> <span>Скрыть линейку с сайта</span></label>
+    <div class="vhead"><b>Вкусы в наличии</b><button type="button" class="linkbtn" id="vAll">Все</button><button type="button" class="linkbtn" id="vNone">Ни одного</button></div>
+    <ul class="vlist" id="vlist"></ul>
+    <button class="btn btn--juice btn--wide">Сохранить</button>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js?v=5"></script>
+<script src="api.js?v=5"></script>
+<script src="admin.js?v=5"></script>
+</body>
+</html>

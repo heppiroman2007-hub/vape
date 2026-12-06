@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light"><style>:root{color-scheme:only light}</style>
+<title>Облако — жидкости, поды и одноразки</title>
+<meta name="description" content="Жидкости, поды, одноразки и расходники. Выберите вкус на сайте — отложу к вашему приходу.">
+<meta name="theme-color" content="#2e1a5c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='12' cy='18' r='8' fill='%23ff4f7b'/%3E%3Ccircle cx='20' cy='14' r='9' fill='%232e1a5c'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<div class="age" id="age" hidden>
+  <div class="age__box" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+    <h2 id="ageTitle">Вам уже есть 18?</h2>
+    <p>Здесь никотинсодержащая продукция. Сайт только для совершеннолетних.</p>
+    <div class="age__btns">
+      <button class="btn btn--juice" id="ageYes">Да, мне есть 18</button>
+      <button class="btn btn--ghost" id="ageNo">Нет</button>
+    </div>
+    <p class="age__no" id="ageNoText" hidden>Тогда этот сайт не для вас.</p>
+  </div>
+</div>
+
+<header class="top">
+  <a class="logo" href="#" id="logo">Облако</a>
+  <button class="iconbtn" id="searchBtn" aria-label="Поиск">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
+  </button>
+  <button class="iconbtn cartbtn" id="cartBtn" aria-label="Открыть бронь">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+    <span class="cartbtn__n" id="cartCount"></span>
+  </button>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Какой вкус отложить?</h1>
+    <p class="hero__sub" id="heroSub">Жидкости, поды и одноразки. Выберите на сайте — соберу заказ к вашему приходу.</p>
+    <div class="flavors" id="flavors" aria-label="Подбор по вкусу"></div>
+  </section>
+
+  <section class="catalog" id="catalog">
+    <nav class="tops" id="tops" role="tablist" aria-label="Разделы"></nav>
+    <div class="tools">
+      <label class="search" id="searchBox">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
+        <input id="q" type="search" placeholder="Вкус, марка или модель" autocomplete="off" enterkeyhint="search">
+      </label>
+    </div>
+    <div class="brands" id="brands"></div>
+    <p class="status" id="status"></p>
+    <div class="grid" id="grid"></div>
+    <button class="btn btn--ink more" id="more" hidden>Показать ещё</button>
+  </section>
+
+  <section class="where" id="where">
+    <h2>Как забрать</h2>
+    <ol class="how">
+      <li>Отложите вкусы и оставьте телефон</li>
+      <li>Я соберу заказ и напишу, когда готово</li>
+      <li>Забираете и платите при встрече</li>
+    </ol>
+    <dl>
+      <div><dt>Где</dt><dd id="shopPickup"></dd></div>
+      <div><dt>Когда</dt><dd id="shopHours"></dd></div>
+      <div><dt>Связь</dt><dd><a id="shopPhone" href="#"></a><a id="shopTg" href="#" target="_blank" rel="noopener" hidden>Telegram</a></dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot__warn">Никотин вызывает зависимость</p>
+  <p>Только для лиц старше 18 лет. Дистанционная продажа никотинсодержащей продукции запрещена (ст. 19 Федерального закона № 15-ФЗ): на сайте — бронирование, передача и оплата — лично при подтверждении возраста.</p>
+  <p>Демонстрационный сайт: название и цены — пример. <a href="admin.html">Вход для продавца</a></p>
+</footer>
+
+<div class="bar" id="bar" hidden>
+  <span id="barText"></span>
+  <button class="btn btn--juice" id="barBtn">Оформить бронь</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- линейка: выбор вкусов -->
+<dialog class="sheet" id="line" aria-labelledby="lineTitle">
+  <div class="sheet__in">
+    <div class="sheet__head">
+      <div class="line__head">
+        <img id="lineImg" alt="" width="72" height="72">
+        <div><p class="line__brand" id="lineBrand"></p><h2 id="lineTitle"></h2><p class="line__price" id="linePrice"></p></div>
+      </div>
+      <button class="x" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <label class="search search--small" id="lineSearchBox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><input id="lineQ" type="search" placeholder="Найти вкус"></label>
+    <ul class="variants" id="variants"></ul>
+    <button class="btn btn--juice btn--wide" id="lineDone">Готово</button>
+  </div>
+</dialog>
+
+<!-- бронь -->
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+  <div class="sheet__in">
+    <div class="sheet__head">
+      <h2 id="sheetTitle">Ваша бронь</h2>
+      <button class="x" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div id="cartView">
+      <ul class="cart" id="cartList"></ul>
+      <p class="cart__empty" id="cartEmpty">Пока пусто. Выберите вкус в каталоге.</p>
+      <form class="form" id="orderForm" novalidate>
+        <div class="cart__total"><span>Итого, оплата при встрече</span><b id="cartTotal">0 ₽</b></div>
+        <label>Имя<input name="name" required autocomplete="given-name" placeholder="Как к вам обращаться"></label>
+        <label>Телефон или Telegram<input name="phone" required autocomplete="tel" placeholder="+7… или @ник"></label>
+        <label>Когда удобно забрать
+          <select name="when"><option>Сегодня</option><option>Завтра</option><option>На этой неделе</option><option>Договоримся в переписке</option></select>
+        </label>
+        <label>Комментарий<input name="comment" placeholder="Например: если вкуса нет — замените на похожий"></label>
+        <label class="check"><input type="checkbox" name="agree"> <span>Мне есть 18 лет, и я согласен, что продавец использует имя и контакт, чтобы связаться по брони</span></label>
+        <p class="form__err" id="formErr" hidden></p>
+        <button class="btn btn--juice btn--wide" id="submitBtn" type="submit">Отложить заказ</button>
+      </form>
+    </div>
+    <div id="doneView" class="done" hidden>
+      <p class="done__label">Номер брони</p>
+      <p class="done__num" id="doneNum">№101</p>
+      <p id="doneText"></p>
+      <button class="btn btn--juice btn--wide" data-close>Готово</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="data.js?v=5"></script>
+<script src="api.js?v=5"></script>
+<script src="app.js?v=5"></script>
+</body>
+</html>
